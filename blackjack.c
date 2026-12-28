@@ -3,15 +3,23 @@
 
 //clang blackjack.c -o b
 
+//Command enumerations
+enum {LEAVE, START, HIT, STAND, SPLIT};
+
+//Struct player with variables: move, no. wins, currentScore
+
 //Take command
+
 
 //Game loop
 
 //Main interface
 bool mainInterFace() {
     bool flag = false;
-    printf("%d\n", flag);
-    flag = true;
+    while !flag {
+        //Add here
+        flag = true;
+    }
     return flag;
 }
 
