@@ -1,4 +1,3 @@
-
 import random
 
 class Player:
@@ -33,6 +32,32 @@ class Player:
     def defineAce(): #To complete
         return None
 
+class Dealer(Player):
+    def __init__(self):
+        Player.__init__(self)
+        self.hand = []
+        self.createHand()
+
+    def printHand(self):
+            if self.hand == []:
+                print("The dealer has no cards")
+            else:
+                print("The dealer has the cards:")
+                for i in self.hand:
+                    if i.rank == 'T':
+                        print(f"The Ten of {i.suit} which has value of 10")
+                    else:
+                        print(i)
+
+    def printSecondCard(self):
+        if self.hand == []:
+            print("The dealer has no cards")
+        else:
+            print(f"The dealer has ", end = "" )
+            print(self.hand[1])
+
+
+
 class Card:
     def __init__(self):
         self.suit = random.choice(suitList) #Take random function here
@@ -63,10 +88,46 @@ rankDict = {'A' : 1, #NOTe change to a function that checks the player's hand
             '9' : 9, 'T' : 10, 'J' : 10, 'Q' : 10, 'K' : 10
             }
 
+def move(player):
+    chosenMove = input("What would you like to do? ")
+    if chosenMove.upper() == "STAND":
+        return "STND" #Dealer's turn
+    elif chosenMove.upper() == "HIT":
+        return "HT"
+    elif chosenMove.upper() == "SPLIT":
+        return "SPLT"
+    elif chosenMove.upper() == "LEAVE":
+        return "LVE"
+    #else
+    print("Commands: \n- Stand = stay with the cards you have been given\n" \
+    "- Hit = get another card\n- Split = if you have 2 of the same card split them into 2 different hands\n" \
+    "- Leave = End the game\n - Help = Retrieve the commands used in the game\n")
+    return move(player)
+
+def rounds(player, dealer):
+    match move(player):
+        case "LVE":
+            return False #Instantly end game
+        case "STND":
+            dealer.printHand()
+            #Dealer's turn
+        case "HT":
+            None
+            #Add card to player's hand
+        case "SPLT":
+            None
+            #Apply the split option to the player's hand. Create a pointer
+    return True #End loop
+
 def begin(player):
     player.createHand()
     player.printHand()
-    #dealer.printOneCard()
+    dealer = Dealer()
+    dealer.printSecondCard()
+    while rounds(player, dealer):
+        None
+     
+    return True    
 
 def newGame():
     userInput = input("Start Game? (Y/N)")
@@ -78,16 +139,16 @@ def newGame():
 def gameLoop():
     player = Player()
     while newGame():
-        begin(player)
+        if begin(player) == False:
+            break
     del player
     return True
 
-while True:
-    if gameLoop() == True:
-        break
-
-#newPlayer = Player()
-#newCard = Card()
-#newPlayer.createHand()
-#newPlayer.printHand()
-#print("Hello, World! Number of wins: ", newPlayer.getWins())
+#while True:
+#    if gameLoop() == True:
+#        break
+#player = Player()
+#deal = Dealer()
+#rounds(player, deal)
+#deal.printHand()
+#deal.printSecondCard()
